@@ -13,3 +13,25 @@
   background-color: transparent;
   text-decoration: none;
 }
+
+#avatar {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+
+  background-image: url('./assets/images/avatar.jpg');
+  
+  /* make a square container */
+  width: 150px;
+  height: 150px;
+
+  /* fill the container, preserving aspect ratio, and cropping to fit */
+  background-size: cover;
+
+  /* center the image vertically and horizontally */
+  background-position: center;
+
+  /* round the edges to a circle with border radius 1/2 container size */
+  border-radius: 50%;
+}
