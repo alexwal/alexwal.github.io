@@ -23,8 +23,8 @@
   background-image: url('./assets/images/avatar.jpg');
   
   /* make a square container */
-  width: 120px;
-  height: 120px;
+  width: 96px;
+  height: 96px;
 
   /* fill the container, preserving aspect ratio, and cropping to fit */
   background-size: cover;
