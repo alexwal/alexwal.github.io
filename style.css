@@ -5,6 +5,13 @@
   font-family: sans-serif;
 }
 
+/* Override the default background for dark mode. */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #1C1C1E; /* Update this to the desired dark background */
+    }
+}
+
 /* A blank clickable space. */
 .hidden-link {
   display: inline-block;
