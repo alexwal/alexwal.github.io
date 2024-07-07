@@ -12,6 +12,10 @@
     }
 }
 
+body {
+  padding: 0px 20px;
+}
+
 /* A blank clickable space. */
 .hidden-link {
   display: inline-block;
