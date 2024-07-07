@@ -12,6 +12,13 @@
     }
 }
 
+/* Keeps the font from getting huge in landscape. */
+html {
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
 body {
   padding: 0px 20px;
 }
