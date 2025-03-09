@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Clipboard Saver</title>
+  <title>Clipboard Saver for Awal.io</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -18,6 +18,11 @@
     textarea {
       height: 200px;
     }
+    #addCalendarBtn {
+      display: none;
+      background-color: #4CAF50;
+      color: white;
+    }
   </style>
 </head>
 <body>
@@ -25,10 +30,21 @@
   <button id="pasteBtn">Paste Clipboard Content</button>
   <textarea id="contentArea" placeholder="Clipboard content will appear here..."></textarea>
   <input type="text" id="fileName" placeholder="Enter file name (without extension)">
-  <input type="text" id="fileExtension" placeholder="Enter file extension (e.g., txt, md)">
+  <input type="text" id="fileExtension" placeholder="Enter file extension (e.g., txt, md, ics)">
   <button id="saveBtn">Save File</button>
+  <button id="addCalendarBtn">Add to Calendar</button>
 
   <script>
+    // Function to determine MIME type based on extension
+    function getMimeType(extension) {
+      switch(extension.toLowerCase()){
+        case 'ics': return 'text/calendar';
+        case 'md': return 'text/markdown';
+        case 'html': return 'text/html';
+        default: return 'text/plain';
+      }
+    }
+
     // Paste clipboard content when user clicks the button
     document.getElementById('pasteBtn').addEventListener('click', async () => {
       try {
@@ -50,20 +66,42 @@
         return;
       }
 
+      const mimeType = getMimeType(extension);
       const fileName = `${name}.${extension}`;
-      const blob = new Blob([content], { type: 'text/plain' });
+      const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = fileName;
       document.body.appendChild(a);
       a.click();
-
+      
       // Clean up after download
       setTimeout(() => {
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
       }, 0);
+
+      // Show the Add to Calendar button only if the extension is ICS
+      const addCalendarBtn = document.getElementById('addCalendarBtn');
+      if(extension.toLowerCase() === 'ics'){
+        addCalendarBtn.style.display = 'block';
+        // Save the blob URL for use when adding to calendar
+        addCalendarBtn.dataset.url = url;
+      } else {
+        addCalendarBtn.style.display = 'none';
+        delete addCalendarBtn.dataset.url;
+      }
+    });
+
+    // Add to Calendar: opens the ICS file in a new window for import
+    document.getElementById('addCalendarBtn').addEventListener('click', () => {
+      const addCalendarBtn = document.getElementById('addCalendarBtn');
+      const url = addCalendarBtn.dataset.url;
+      if(url) {
+        // Open the ICS file URL in a new window/tab so the calendar app can handle it.
+        window.open(url, '_blank');
+      }
     });
   </script>
 </body>
