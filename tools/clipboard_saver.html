@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Clipboard Saver</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      max-width: 600px;
+    }
+    textarea, input, button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 8px;
+      font-size: 1rem;
+    }
+    textarea {
+      height: 200px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Clipboard Saver</h1>
+  <button id="pasteBtn">Paste Clipboard Content</button>
+  <textarea id="contentArea" placeholder="Clipboard content will appear here..."></textarea>
+  <input type="text" id="fileName" placeholder="Enter file name (without extension)">
+  <input type="text" id="fileExtension" placeholder="Enter file extension (e.g., txt, md)">
+  <button id="saveBtn">Save File</button>
+
+  <script>
+    // Paste clipboard content when user clicks the button
+    document.getElementById('pasteBtn').addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        document.getElementById('contentArea').value = text;
+      } catch (err) {
+        alert('Could not read clipboard. Please ensure your browser has permissions enabled.');
+      }
+    });
+
+    // Save the file with a custom name and extension
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      const content = document.getElementById('contentArea').value;
+      const name = document.getElementById('fileName').value.trim();
+      const extension = document.getElementById('fileExtension').value.trim();
+
+      if (!name || !extension) {
+        alert('Please provide both a file name and an extension.');
+        return;
+      }
+
+      const fileName = `${name}.${extension}`;
+      const blob = new Blob([content], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+
+      // Clean up after download
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 0);
+    });
+  </script>
+</body>
+</html>
