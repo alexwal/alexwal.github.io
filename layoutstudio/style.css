@@ -13,7 +13,7 @@ html {
 }
 
 body {
-	width: 75%;
+	width: min(42rem, calc(100% - 2.5rem));
 	margin: 30px auto;
 	color: #333;
 	background-color: #fff;
@@ -26,12 +26,30 @@ body {
 	}
 }
 
-p, h2, h3 {
+h2 {
 	text-align: center;
 }
 
+a {
+	color: #145dc2;
+	overflow-wrap: anywhere;
+	text-underline-offset: 0.15em;
+}
+
+@media (prefers-color-scheme: dark) {
+	a { color: #8dc2ff; }
+}
+
+nav {
+	border-top: 1px solid #8888;
+	padding: 1.25em 0;
+	display: flex;
+	gap: 1.25em;
+	flex-wrap: wrap;
+}
+
 p {
-	font-size: 1.25rem;
+	font-size: 1.125rem;
 	line-height: 1.5;
 }
 
@@ -40,7 +58,7 @@ h2 {
 }
 
 h3 {
-	font-size: 1.75rem;
+	font-size: 1.35rem;
 }
 
 img {
